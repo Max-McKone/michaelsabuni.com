@@ -129,6 +129,33 @@
       color: var(--color-accent);
     }
 
+    .product-card--unavailable {
+      opacity: 0.5;
+      filter: grayscale(75%);
+    }
+
+    .product-card--unavailable:hover {
+      transform: none;
+      box-shadow: none;
+    }
+
+    .product-card--unavailable:hover .product-image img {
+      transform: none;
+    }
+
+    .product-card--unavailable .product-edition {
+      color: var(--color-text-muted);
+    }
+
+    .btn--disabled,
+    .btn:disabled {
+      background: transparent;
+      color: var(--color-text-muted);
+      border: 1px solid var(--color-border);
+      cursor: not-allowed;
+      pointer-events: none;
+    }
+
     .shop-faq {
       padding: 4rem 0;
       border-top: 1px solid var(--color-border);
@@ -652,7 +679,7 @@
 
         <div class="product-grid">
           <!-- Product 1 -->
-          <article class="product-card fade-in">
+          <article class="product-card product-card--unavailable fade-in">
             <div class="product-image">
               <img src="images/prod_img1.webp" alt="Shuka & Soil I" loading="lazy">
             </div>
@@ -660,19 +687,15 @@
               <h2 class="product-title">Shuka & Soil I</h2>
               <p class="product-edition">Exhibition Print</p>
               <div class="product-options">
-                <button class="snipcart-add-item btn btn--primary" data-item-id="shuka-soil-print-1"
-                  data-item-price="0.10" data-item-url="https://michaelsabuni.com/shop.html"
-                  data-item-name="Shuka & Soil — Exhibition Print I"
-                  data-item-description="Handmade fine art photographic print from the Shuka & Soil exhibition. 16x12 inches, printed on Fuji DPII Matte paper. Shot on film and hand-developed in the darkroom."
-                  data-item-image="https://michaelsabuni.com/images/prod_img1.jpeg">
-                  Add to Cart — £0.10
+                <button type="button" class="btn btn--disabled" disabled>
+                  Currently Unavailable
                 </button>
               </div>
             </div>
           </article>
 
           <!-- Product 2 -->
-          <article class="product-card fade-in stagger-1">
+          <article class="product-card product-card--unavailable fade-in stagger-1">
             <div class="product-image">
               <img src="images/prod_img2.webp" alt="Shuka & Soil II" loading="lazy">
             </div>
@@ -680,19 +703,15 @@
               <h2 class="product-title">Shuka & Soil II</h2>
               <p class="product-edition">Exhibition Print</p>
               <div class="product-options">
-                <button class="snipcart-add-item btn btn--primary" data-item-id="shuka-soil-print-2"
-                  data-item-price="0.10" data-item-url="https://michaelsabuni.com/shop.html"
-                  data-item-name="Shuka & Soil — Exhibition Print II"
-                  data-item-description="Handmade fine art photographic print from the Shuka & Soil exhibition. 16x12 inches, printed on Fuji DPII Matte paper. Shot on film and hand-developed in the darkroom."
-                  data-item-image="https://michaelsabuni.com/images/prod_img2.jpeg">
-                  Add to Cart — £0.10
+                <button type="button" class="btn btn--disabled" disabled>
+                  Currently Unavailable
                 </button>
               </div>
             </div>
           </article>
 
           <!-- Product 3 -->
-          <article class="product-card fade-in stagger-2">
+          <article class="product-card product-card--unavailable fade-in stagger-2">
             <div class="product-image">
               <img src="images/prod_img3.webp" alt="Shuka & Soil III" loading="lazy">
             </div>
@@ -700,19 +719,15 @@
               <h2 class="product-title">Shuka & Soil III</h2>
               <p class="product-edition">Exhibition Print</p>
               <div class="product-options">
-                <button class="snipcart-add-item btn btn--primary" data-item-id="shuka-soil-print-3"
-                  data-item-price="0.10" data-item-url="https://michaelsabuni.com/shop.html"
-                  data-item-name="Shuka & Soil — Exhibition Print III"
-                  data-item-description="Handmade fine art photographic print from the Shuka & Soil exhibition. 16x12 inches, printed on Fuji DPII Matte paper. Shot on film and hand-developed in the darkroom."
-                  data-item-image="https://michaelsabuni.com/images/prod_img3.jpeg">
-                  Add to Cart — £0.10
+                <button type="button" class="btn btn--disabled" disabled>
+                  Currently Unavailable
                 </button>
               </div>
             </div>
           </article>
 
           <!-- Product 4 - Photography Book -->
-          <article class="product-card fade-in stagger-3">
+          <article class="product-card product-card--unavailable fade-in stagger-3">
             <div class="product-image">
               <img
                 src="https://format.creatorcdn.com/23691a80-499b-4266-83a5-0dbd310a8f03/0/0/0/0,0,2082,1305,1600,1200/0-0-0/5f73a9bb-3b83-4ea7-b300-2b57077d542a/1/2/Screenshot+2024-12-30+at+19.36.08.png"
@@ -722,11 +737,8 @@
               <h2 class="product-title">Shuka & Soil — Photography Book</h2>
               <p class="product-edition">Hardback A4 Book</p>
               <div class="product-options">
-                <button class="snipcart-add-item btn btn--primary" data-item-id="shuka-soil-book" data-item-price="0.10"
-                  data-item-url="https://michaelsabuni.com/shop.html" data-item-name="Shuka & Soil — Photography Book"
-                  data-item-description="A4 hardback book translating the 2025 Shuka & Soil exhibition into an intimate, tactile object. 44 pages on 150gsm Silk paper."
-                  data-item-image="https://format.creatorcdn.com/23691a80-499b-4266-83a5-0dbd310a8f03/0/0/0/0,0,2082,1305,1600,1200/0-0-0/5f73a9bb-3b83-4ea7-b300-2b57077d542a/1/2/Screenshot+2024-12-30+at+19.36.08.png">
-                  Add to Cart — £0.10
+                <button type="button" class="btn btn--disabled" disabled>
+                  Currently Unavailable
                 </button>
               </div>
             </div>
