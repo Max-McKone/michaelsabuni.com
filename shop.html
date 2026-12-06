@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Shop Michael Sabuni Photography - Museum-quality fine art prints, made to order.">
+  <meta name="description" content="Shop Michael Sabuni Photography - Animal Encounters 2027 wildlife calendar and museum-quality fine art prints.">
   <meta name="robots" content="noai, noimageai">
 
   <title>Shop - Michael Sabuni's Portfolio</title>
@@ -25,7 +25,7 @@
 
   <!-- Open Graph -->
   <meta property="og:title" content="Shop - Michael Sabuni's Portfolio">
-  <meta property="og:description" content="Museum-quality fine art prints, made to order.">
+  <meta property="og:description" content="Animal Encounters 2027 wildlife calendar and museum-quality fine art prints.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://www.michaelsabuni.com/shop">
 
@@ -231,10 +231,197 @@
       background: var(--color-accent-hover);
     }
 
+    /* Featured Calendar Product */
+    .featured-product {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 3rem;
+      background: var(--color-bg-secondary);
+      border: 1px solid var(--color-border);
+      border-radius: 4px;
+      padding: 2.5rem;
+      margin-bottom: 4.5rem;
+      align-items: start;
+    }
+
+    .featured-gallery {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .featured-main-image {
+      aspect-ratio: 1 / 1;
+      background: #0d0d0d;
+      border: 1px solid var(--color-border);
+      border-radius: 4px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .featured-main-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      transition: opacity var(--transition-fast);
+    }
+
+    .featured-thumbs {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 0.65rem;
+    }
+
+    .featured-thumb {
+      aspect-ratio: 1 / 1;
+      padding: 0;
+      background: #0d0d0d;
+      border: 1px solid var(--color-border);
+      border-radius: 4px;
+      overflow: hidden;
+      cursor: pointer;
+      opacity: 0.65;
+      transition: opacity var(--transition-fast), border-color var(--transition-fast), transform var(--transition-fast);
+    }
+
+    .featured-thumb:hover {
+      opacity: 0.95;
+      border-color: rgba(201, 169, 98, 0.6);
+    }
+
+    .featured-thumb.active {
+      opacity: 1;
+      border-color: var(--color-accent);
+      box-shadow: 0 0 0 1px var(--color-accent);
+    }
+
+    .featured-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .featured-badge {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--color-accent);
+      margin-bottom: 0.75rem;
+    }
+
+    .featured-title {
+      font-family: var(--font-primary);
+      font-size: clamp(2rem, 3vw, 2.75rem);
+      line-height: 1.15;
+      margin-bottom: 0.35rem;
+    }
+
+    .featured-subtitle {
+      font-size: 0.95rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--color-text-muted);
+      margin-bottom: 1.25rem;
+    }
+
+    .featured-price-row {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 1rem;
+      padding-bottom: 1.25rem;
+      margin-bottom: 1.5rem;
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .featured-price {
+      font-family: var(--font-primary);
+      font-size: 2rem;
+      color: var(--color-text);
+    }
+
+    .featured-shipping-tag {
+      font-size: 0.8rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--color-accent);
+    }
+
+    .featured-story {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .featured-story p {
+      font-size: 0.95rem;
+      line-height: 1.7;
+    }
+
+    .featured-specs {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.85rem 1.5rem;
+      padding: 1.25rem 0;
+      margin-bottom: 1.75rem;
+      border-top: 1px solid var(--color-border);
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .spec-item {
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+    }
+
+    .spec-label {
+      font-size: 0.7rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--color-accent);
+    }
+
+    .spec-value {
+      font-size: 0.9rem;
+      color: var(--color-text);
+    }
+
+    .featured-note {
+      margin-top: 0.75rem;
+      font-size: 0.82rem;
+      text-align: center;
+      color: var(--color-text-muted);
+    }
+
+    .collection-heading {
+      font-family: var(--font-primary);
+      font-size: 1.75rem;
+      margin-bottom: 2rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    @media (max-width: 960px) {
+      .featured-product {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+        padding: 1.5rem;
+      }
+    }
+
     @media (max-width: 768px) {
       .shop-info {
         grid-template-columns: 1fr;
         gap: 1.5rem;
+      }
+
+      .featured-specs {
+        grid-template-columns: 1fr;
       }
 
       .product-grid {
@@ -413,8 +600,113 @@
         <!-- TEST MODE NOTICE -->
         <div class="test-notice"
           style="background: #2a1a1a; border: 2px dashed #c9a227; padding: 1.5rem; margin-bottom: 2rem; border-radius: 8px; text-align: center;">
-          <p style="color: #c9a227; font-weight: 600; margin: 0;">⚠️ TEST MODE ACTIVE — Products set to £0.10 for testing checkout flow.</p>
+          <p style="color: #c9a227; font-weight: 600; margin: 0;">⚠️ TEST MODE ACTIVE — Prints &amp; book set to £0.10 for testing checkout flow.</p>
         </div>
+
+        <!-- Featured Product: Animal Encounters 2027 Calendar -->
+        <article class="featured-product fade-in">
+          <div class="featured-gallery">
+            <div class="featured-main-image">
+              <img id="calendarMainImg" src="images/shop/calendar-2027-cover.webp"
+                alt="Animal Encounters 2027 Wildlife Wall Calendar — Front Cover">
+            </div>
+            <div class="featured-thumbs" role="group" aria-label="Calendar preview images">
+              <button type="button" class="featured-thumb active"
+                data-src="images/shop/calendar-2027-cover.webp"
+                data-alt="Animal Encounters 2027 Wildlife Wall Calendar — Front Cover"
+                aria-label="View front cover">
+                <img src="images/shop/calendar-2027-cover.webp" alt="Front cover thumbnail">
+              </button>
+              <button type="button" class="featured-thumb"
+                data-src="images/shop/calendar-2027-back.webp"
+                data-alt="Animal Encounters 2027 — All 12 Wildlife Photographs Overview"
+                aria-label="View all 12 months overview">
+                <img src="images/shop/calendar-2027-back.webp" alt="All 12 months thumbnail">
+              </button>
+              <button type="button" class="featured-thumb"
+                data-src="images/shop/calendar-2027-january.webp"
+                data-alt="Animal Encounters 2027 — January Spread (Ngorongoro Crater, Tanzania)"
+                aria-label="View January spread">
+                <img src="images/shop/calendar-2027-january.webp" alt="January spread thumbnail">
+              </button>
+              <button type="button" class="featured-thumb"
+                data-src="images/shop/calendar-2027-august.webp"
+                data-alt="Animal Encounters 2027 — August Spread Hanging on Wall"
+                aria-label="View August spread in room">
+                <img src="images/shop/calendar-2027-august.webp" alt="August spread thumbnail">
+              </button>
+              <button type="button" class="featured-thumb"
+                data-src="images/shop/calendar-2027-december.webp"
+                data-alt="Animal Encounters 2027 — December Spread (Jigokudani, Japan)"
+                aria-label="View December spread">
+                <img src="images/shop/calendar-2027-december.webp" alt="December spread thumbnail">
+              </button>
+            </div>
+          </div>
+
+          <div class="featured-details">
+            <span class="featured-badge">My First-Ever Wildlife Calendar — Available to Order Now</span>
+            <h1 class="featured-title">Animal Encounters 2027</h1>
+            <p class="featured-subtitle">Large-Format 35mm Film Wall Calendar</p>
+
+            <div class="featured-price-row">
+              <span class="featured-price">£25</span>
+              <span class="featured-shipping-tag">£3 UK Delivery &amp; Collection</span>
+            </div>
+
+            <div class="featured-story">
+              <p>My first-ever wildlife calendar is finally here! Over the past three years, I've travelled with my film
+                cameras, documenting wildlife and the incredible moments I've been fortunate enough to witness along the
+                way.</p>
+              <p>From the plains of the Serengeti and forests of Gombe National Park to the British countryside and snowy
+                mountains of Japan, <em>Animal Encounters 2027</em> brings together 12 of my favourite wildlife
+                photographs, all captured on 35mm film.</p>
+              <p>This calendar marks a special milestone in my photography journey, and I'm incredibly excited to finally
+                share it with you. Every order helps support my continued work documenting wildlife on film. Thank you
+                so much for being part of the journey!</p>
+            </div>
+
+            <div class="featured-specs">
+              <div class="spec-item">
+                <span class="spec-label">Year</span>
+                <span class="spec-value">January – December 2027</span>
+              </div>
+              <div class="spec-item">
+                <span class="spec-label">Format</span>
+                <span class="spec-value">Large-format wall calendar</span>
+              </div>
+              <div class="spec-item">
+                <span class="spec-label">Closed Size</span>
+                <span class="spec-value">297 × 297 mm (29.7 × 29.7 cm)</span>
+              </div>
+              <div class="spec-item">
+                <span class="spec-label">Open Size</span>
+                <span class="spec-value">297 × 594 mm (29.7 × 59.4 cm)</span>
+              </div>
+              <div class="spec-item">
+                <span class="spec-label">Photography</span>
+                <span class="spec-value">12 original 35mm analogue photographs</span>
+              </div>
+              <div class="spec-item">
+                <span class="spec-label">Locations</span>
+                <span class="spec-value">Tanzania, England, Scotland &amp; Japan</span>
+              </div>
+            </div>
+
+            <button class="snipcart-add-item btn btn--primary"
+              data-item-id="animal-encounters-2027-calendar"
+              data-item-price="25.00"
+              data-item-url="https://michaelsabuni.com/shop.html"
+              data-item-name="Animal Encounters 2027 — Wildlife Wall Calendar"
+              data-item-description="Large-format 2027 wall calendar featuring 12 original wildlife photographs captured on 35mm analogue film across Tanzania, England, Scotland, and Japan. Closed: 297 × 297 mm; Open: 297 × 594 mm."
+              data-item-image="https://michaelsabuni.com/images/shop/calendar-2027-cover.jpg">
+              Add to Cart — £25
+            </button>
+            <p class="featured-note">£3 UK delivery or collection selectable at checkout.</p>
+          </div>
+        </article>
+
+        <h2 class="collection-heading">Fine Art Prints &amp; Book</h2>
 
         <div class="product-grid">
           <!-- Product 1 -->
@@ -653,6 +945,21 @@
     });
 
     fadeElements.forEach(el => observer.observe(el));
+
+    // Featured Calendar Thumbnail Gallery
+    const calendarMainImg = document.getElementById('calendarMainImg');
+    const calendarThumbs = document.querySelectorAll('.featured-thumb');
+
+    if (calendarMainImg && calendarThumbs.length) {
+      calendarThumbs.forEach(thumb => {
+        thumb.addEventListener('click', () => {
+          calendarMainImg.src = thumb.dataset.src;
+          calendarMainImg.alt = thumb.dataset.alt;
+          calendarThumbs.forEach(btn => btn.classList.remove('active'));
+          thumb.classList.add('active');
+        });
+      });
+    }
   </script>
 </body>
 
