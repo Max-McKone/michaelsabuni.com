@@ -33,6 +33,28 @@
 
   <style>
     /* Shop-specific styles */
+    .shipping-banner {
+      background: var(--color-bg-secondary);
+      border: 1px solid rgba(201, 169, 98, 0.35);
+      border-radius: 4px;
+      padding: 0.9rem 1.5rem;
+      margin-bottom: 2rem;
+      text-align: center;
+    }
+
+    .shipping-banner p {
+      margin: 0;
+      font-size: 0.85rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--color-text);
+    }
+
+    .shipping-banner strong {
+      color: var(--color-accent);
+      font-weight: 500;
+    }
+
     .product-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
@@ -154,63 +176,6 @@
       border: 1px solid var(--color-border);
       cursor: not-allowed;
       pointer-events: none;
-    }
-
-    .shop-faq {
-      padding: 4rem 0;
-      border-top: 1px solid var(--color-border);
-    }
-
-    .shop-faq h2 {
-      text-align: center;
-      margin-bottom: 3rem;
-    }
-
-    .faq-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 1.5rem;
-      max-width: 900px;
-      margin: 0 auto;
-    }
-
-    .faq-item {
-      background: var(--color-bg-secondary);
-      border: 1px solid var(--color-border);
-      border-radius: 4px;
-      padding: 1.25rem;
-    }
-
-    .faq-item summary {
-      font-family: var(--font-primary);
-      font-size: 1.1rem;
-      cursor: pointer;
-      list-style: none;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .faq-item summary::-webkit-details-marker {
-      display: none;
-    }
-
-    .faq-item summary::after {
-      content: '+';
-      font-size: 1.5rem;
-      color: var(--color-accent);
-      transition: transform var(--transition-fast);
-    }
-
-    .faq-item[open] summary::after {
-      transform: rotate(45deg);
-    }
-
-    .faq-item p {
-      margin-top: 1rem;
-      padding-top: 1rem;
-      border-top: 1px solid var(--color-border);
-      font-size: 0.9rem;
     }
 
     .nav-cart {
@@ -425,10 +390,6 @@
       .product-grid {
         grid-template-columns: 1fr;
       }
-
-      .faq-grid {
-        grid-template-columns: 1fr;
-      }
     }
   </style>
 </head>
@@ -578,6 +539,10 @@
   <main class="main">
     <section class="gallery-section">
       <div class="container">
+        <div class="shipping-banner fade-in" role="region" aria-label="Shipping offer">
+          <p>Free shipping on orders of <strong>£50 and above</strong></p>
+        </div>
+
         <!-- Featured Product: Animal Encounters 2027 Calendar -->
         <article class="featured-product fade-in">
           <div class="featured-gallery">
@@ -665,7 +630,7 @@
             </div>
 
             <button class="snipcart-add-item btn btn--primary" data-item-id="animal-encounters-2027-calendar"
-              data-item-price="25.00" data-item-url="https://michaelsabuni.com/shop.html"
+              data-item-price="25.00" data-item-shippable="true" data-item-url="https://michaelsabuni.com/shop.html"
               data-item-name="Animal Encounters 2027 — Wildlife Wall Calendar"
               data-item-description="Large-format 2027 wall calendar featuring 12 original wildlife photographs captured on 35mm analogue film across Tanzania, England, Scotland, and Japan. Closed: 297 × 297 mm; Open: 297 × 594 mm."
               data-item-image="https://michaelsabuni.com/images/shop/calendar-2027-cover.jpg">
@@ -744,31 +709,6 @@
             </div>
           </article>
         </div>
-
-        <section class="shop-faq">
-          <h2>Frequently Asked Questions</h2>
-          <div class="faq-grid">
-            <details class="faq-item">
-              <summary>What paper and process do you use?</summary>
-              <p>These are original handmade darkroom prints. Shot on film, hand-developed, and printed by the artist in
-                the darkroom on FUJI DPII Matte fine art photographic paper.</p>
-            </details>
-            <details class="faq-item">
-              <summary>Are prints signed?</summary>
-              <p>Yes, all limited edition prints are hand-signed and numbered by Michael on the front border.</p>
-            </details>
-            <details class="faq-item">
-              <summary>How are prints shipped?</summary>
-              <p>Prints are shipped flat in rigid mailers with acid-free tissue paper. Large prints are shipped rolled
-                in sturdy tubes. All shipments are insured.</p>
-            </details>
-            <details class="faq-item">
-              <summary>What is your return policy?</summary>
-              <p>Due to the limited edition nature of these prints, all sales are final. However, if your print arrives
-                damaged, we will replace it at no cost.</p>
-            </details>
-          </div>
-        </section>
       </div>
     </section>
   </main>
@@ -833,6 +773,7 @@
   <script>
     window.SnipcartSettings = {
       publicApiKey: 'ZmVlNjdjN2ItOWVlYy00ZmVkLThlNzctMjE2Y2YxMDMxNzc4NjM5MDExNDM2NjY2MTUwMTU1',
+      currency: 'gbp',
       loadStrategy: 'on-user-interaction',
       modalStyle: 'side',
     };
